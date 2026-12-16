@@ -1,0 +1,38 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dosfstools mtools e2fsprogs clang
+      - name: Install Rust musl target
+        run: rustup target add x86_64-unknown-linux-musl
+      - name: Unit tests
+        run: cargo test --offline || cargo test
+      - name: Build disk image + starter + update package
+        run: python3 build.py --zip
+      # build.py --zip puts the deliverables in the parent of the
+      # workspace; stage the compressed ones inside the workspace
+      # so upload-artifact can find them (../ paths failed in
+      # SabaOS CI run #1). The raw .img stays out.
+      - name: Stage artifacts
+        run: |
+          mkdir -p dist
+          cp ../tokios-*-qemu-windows.zip ../tokios-*.img.gz \
+             ../tokios-*-update.zip dist/
+          ls -lh dist/
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tokios
+          path: dist/
+          if-no-files-found: error
