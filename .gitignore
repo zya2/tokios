@@ -1,0 +1,14 @@
+/target
+/build
+*.img
+*.img.gz
+*.zip
+__pycache__/
+OVMF_VARS.fd
+OVMF_VARS_TEMPLATE.fd
+*.pem
+*.key
+.env
+docs/gui-fullscreen2.png
+docs/gui-after-fullscreen.png
+/dist

@@ -1,0 +1,27 @@
+[package]
+name = "tokios"
+version = "0.3.0"
+edition = "2021"
+description = "NTP-specialized custom OS userland: PID 1 init + chrony/GPS supervision + master-clock GUI + web GUI"
+license = "MIT"
+
+# Everything except TLS is std-only + direct libc FFI (src/sys.rs).
+# TLS (v0.3.0) uses rustls with the ring provider: production TLS
+# correctness is not something to hand-roll. rcgen generates the
+# self-signed certificate, sha2 computes its fingerprint. ring
+# needs a C compiler for the musl target; build.py arranges clang +
+# musl headers. The borrowed parts are the Linux kernel, chrony
+# (time discipline + NTP serving) and gpsd (GPS receiver handling).
+[dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1"
+rcgen = "0.14"
+sha2 = "0.10"
+time = "0.3"
+
+[profile.release]
+opt-level = 2
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
