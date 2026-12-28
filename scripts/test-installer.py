@@ -82,9 +82,12 @@ def wait_for(fn, timeout, desc):
 
 def run_case(bus):
     print(f"=== installer case: {bus} ===")
-    image = ROOT / "build/tokios-v0.3.0.img"
-    ovmf_code = Path("/usr/share/OVMF/OVMF_CODE_4M.fd")
-    ovmf_vars = Path("/usr/share/OVMF/OVMF_VARS_4M.fd")
+    image = ROOT / "build/tokios-v0.3.1.img"
+    ovmf_dirs = [Path("/usr/share/OVMF"),
+                 Path.home() / "workspace/.tools-root/usr/share/OVMF"]
+    ovmf_code = next((d / "OVMF_CODE_4M.fd" for d in ovmf_dirs
+                      if (d / "OVMF_CODE_4M.fd").exists()), ovmf_dirs[0] / "OVMF_CODE_4M.fd")
+    ovmf_vars = ovmf_code.parent / "OVMF_VARS_4M.fd"
     work = Path(tempfile.mkdtemp(prefix=f"tokios-inst-{bus}-", dir=ROOT / "build"))
     boot_disk = work / "boot.img"
     target = work / "target.img"

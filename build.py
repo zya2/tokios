@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
 CACHE = BUILD / "cache"
 ROOTFS = BUILD / "rootfs"
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 ALPINE_BRANCH = "v3.25"
 ALPINE_BASE = f"https://dl-cdn.alpinelinux.org/alpine/{ALPINE_BRANCH}"

@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.3.1 (2026-12-28)
+
+定期依存更新チェックによるパッチリリース。機能変更なし。
+
+- Linuxカーネル（Alpine v3.25 `linux-lts`）7.3.8-r0 → 7.3.11-r0。
+  chrony 4.9 / gpsd 3.27.3 / pps-tools / tzdata / dosfstools /
+  e2fsprogs / systemd-boot / linux-firmware / musl は基準版のまま
+  （Alpine v3.26ブランチは未出）
+- Rustクレート更新（Cargo.lock）: cc 1.14.0→1.16.0、
+  libc 0.2.191→0.2.192、proc-macro2 1.0.107→1.0.113、
+  syn 3.0.10→3.0.12、thiserror 2.0.21→2.0.26。
+  全クレートにRustSec（OSV経由）の既知脆弱性なし
+- Windowsスターター同梱OVMFを edk2 2024.02（Ubuntu noble）から
+  edk2-stable202611（Debian 2026.11+ds-1）へ更新
+  （CVE-2026-97631修正含む）
+- `scripts/test-installer.py` のOVMF探索を test-tokios.py と同じ
+  フォールバック付きにした
+- 実機インストール・実GPSは引き続き未検証
+
 ## v0.3.0 (2026-12-16)
 
 実機インストーラー＋A/Bアップデート、Web GUI HTTPS化＋リアルタイム時計、

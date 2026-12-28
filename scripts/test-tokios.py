@@ -172,7 +172,7 @@ def wait_for(fn, timeout, desc):
 
 
 def main():
-    image = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build/tokios-v0.3.0.img"
+    image = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build/tokios-v0.3.1.img"
     if not image.exists():
         raise SystemExit(f"image not found: {image} (run build.py first)")
     ovmf_dirs = [Path("/usr/share/OVMF"),
@@ -574,12 +574,12 @@ def main():
         status, text, _l = web2.request("GET", "/update")
         check("update page shows slot A", "スロットAで起動中" in text)
         csrf = re.search(r'name="csrf" value="([0-9a-f]+)"', text).group(1)
-        update_pkg = ROOT.parent / "tokios-v0.3.0-update.zip"
+        update_pkg = ROOT.parent / "tokios-v0.3.1-update.zip"
         check("update package exists", update_pkg.exists(), str(update_pkg))
         boundary = "----tokios-test-boundary"
         body = b""
         body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"csrf\"\r\n\r\n{csrf}\r\n".encode()
-        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"package\"; filename=\"tokios-v0.3.0-update.zip\"\r\nContent-Type: application/zip\r\n\r\n".encode()
+        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"package\"; filename=\"tokios-v0.3.1-update.zip\"\r\nContent-Type: application/zip\r\n\r\n".encode()
         body += update_pkg.read_bytes()
         body += f"\r\n--{boundary}--\r\n".encode()
         status, text, _l = web2.request(

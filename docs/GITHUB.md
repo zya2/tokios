@@ -73,16 +73,18 @@ OVMF_VARS、証明書/鍵、PIN（.gitignoreで除外済み。ツリー内に秘
 同名フォルダの中にファイルが入ることがある。フォルダへ移動してから
 裸のファイル名だけを入力し、作成後にパスと内容を確認する。
 
-## リリース v0.3.0 の資産
+## リリース v0.3.1 の資産
 
 | ファイル | サイズ | SHA-256 |
 |---|---:|---|
-| `tokios-v0.3.0-qemu-windows.zip` | 54,031,646 | `90579cdc753ab9039a83a095b038ee43b118be37218e008b3d5b6487ada9faaf` |
-| `tokios-v0.3.0.img.gz` | 26,739,874 | `c61ebaa6dfc42efe1890bf2ba7eff4c650cc366bbced42a8811b234658f68777` |
-| `tokios-v0.3.0-update.zip` | 26,191,338 | `0e4219f9f15fe1a3351a5b059e7e11064f9f7b6f023e98097b59ef82422e434e` |
+| `tokios-v0.3.1-qemu-windows.zip` | 54,444,507 | `c9196334b791b54d5e9e0ac90795a3d4ba882773ba30beb2295688bedd71b942` |
+| `tokios-v0.3.1.img.gz` | 26,786,431 | `022f6e1140a8484d43375ee2bd9420483f9551bd0b688db77c3c1383079ec823` |
+| `tokios-v0.3.1-update.zip` | 26,241,663 | `0e36a8c5ece8bf490f0e4e6db5e6d568afcc667e30befe9e01c6273cd4096c86` |
 
-リリースノートは CHANGELOG.md の v0.3.0 節を使う。A/B更新は v0.3.0 以降
+リリースノートは CHANGELOG.md の v0.3.1 節を使う。A/B更新は v0.3.0 以降
 （v0.2.2 からの初回導入はスターター/インストーラー）であることを明記する。
+スターター同梱OVMFは edk2-stable202611（Debian 2026.11+ds-1）で、
+CI（ubuntu-22.04）ビルドのスターターとはOVMFが異なる。
 
 ## 公開後
 

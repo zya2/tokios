@@ -64,7 +64,7 @@ Stratum 2 で配信します。
 
 ## 使い方（実機）
 
-`tokios-v0.3.0.img` をUSBメモリに書き、Secure Bootをオフにして起動。
+`tokios-v0.3.1.img` をUSBメモリに書き、Secure Bootをオフにして起動。
 内蔵ディスクへ入れる場合はインストーラーアプリ（キー0）で対象ディスクを選び、
 消去確認チェック＋確認ダイアログの二重確認でインストールします
 （起動ディスクは選択不可、設定・履歴・証明書の引き継ぎ可）。
@@ -77,7 +77,7 @@ GPSモジュールの配線（PPSピン必須、FTDIのDCD、アンテナ設置�
 ## ビルド
 
 ```
-python3 build.py          # カーネル + initramfs + build/tokios-v0.3.0.img
+python3 build.py          # カーネル + initramfs + build/tokios-v0.3.1.img
 python3 build.py --zip    # Windowsスターターzip + img/img.gz も生成
 cargo test               # 単体テスト（NMEA、chrony設定生成、履歴、設定検証、WM状態遷移）
 python3 scripts/test-tokios.py   # QEMU統合テスト（HTTPS/リアルタイム/フルスクリーン/A/B）
@@ -87,7 +87,7 @@ python3 scripts/test-installer.py  # インストーラー（virtio/SATA、単�
 要件：python3、cargo（x86_64-unknown-linux-musl）、clang（ringビルド用）、mkfs.vfat + mtools、mkfs.ext4、
 Alpine CDNへのネットワーク。ダウンロードは build/cache/ にキャッシュされます。
 
-## 制限（v0.3.0）
+## 制限（v0.3.1）
 
 - 実GPS・実機インストールは未検証（モジュール未購入）。GPS経路は gpsd + chrony
   SHM/PPS refclock の標準構成で、モックGPS（設定 `gps_device=mock`、GUI試験用、

@@ -3,7 +3,7 @@
 
 use std::sync::{Mutex, OnceLock};
 
-pub const VERSION: &str = "0.3.0";
+pub const VERSION: &str = "0.3.1";
 
 #[derive(Debug, Clone, Default)]
 pub struct Tracking {

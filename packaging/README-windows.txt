@@ -1,4 +1,4 @@
-TokiOS v0.3.0 - Windows QEMU starter
+TokiOS v0.3.1 - Windows QEMU starter
 ====================================
 
 1. Install QEMU if needed:
@@ -41,11 +41,11 @@ GPS+PPS refclock is locked on real hardware. Until sync completes
 the GUI shows UNLOCK and NTP answers at Stratum 10.
 
 Settings, the chrony driftfile, offset history, window layout and
-the TLS certificate persist in tokios-v0.3.0.img across restarts
+the TLS certificate persist in tokios-v0.3.1.img across restarts
 and across A/B updates. Copy the .img to back up; replace it with
 a fresh copy to reset.
 
-Updates: tokios-v0.3.0-update.zip is the A/B update package. From
+Updates: tokios-v0.3.1-update.zip is the A/B update package. From
 v0.3.0 onward, upload it on the Web GUI update page; it is written
 to the inactive slot, and the previous slot stays available for
 rollback. v0.2.2 has no A/B slots, so the first v0.3.0 comes from
@@ -55,7 +55,7 @@ Stop cleanly from the Start menu Shutdown (or S key), or the web
 GUI settings page. Closing the QEMU window also works but is a
 power cut.
 
-Real hardware: write tokios-v0.3.0.img to a USB stick, disable
+Real hardware: write tokios-v0.3.1.img to a USB stick, disable
 Secure Boot, boot from it, then use the Installer app to install
 to the internal disk (the target disk is erased; settings can be
 migrated). See HARDWARE.md in the project for GPS wiring (PPS pin

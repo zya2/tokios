@@ -1,10 +1,10 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title TokiOS v0.3.0 (QEMU)
+title TokiOS v0.3.1 (QEMU)
 
 echo ==================================================
-echo  TokiOS v0.3.0 - NTP-specialized OS
+echo  TokiOS v0.3.1 - NTP-specialized OS
 echo ==================================================
 echo.
 
@@ -27,7 +27,7 @@ if not defined QEMU (
 )
 
 rem --- The disk image is the whole OS disk (boot + data) ---
-set "IMG=tokios-v0.3.0.img"
+set "IMG=tokios-v0.3.1.img"
 if not exist "%IMG%" (
     echo ERROR: %IMG% is missing. Keep this .bat next to the .img file.
     pause
